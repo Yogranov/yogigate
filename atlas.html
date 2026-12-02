@@ -406,7 +406,7 @@ footer { border-top:1px solid var(--rule); color:var(--ink-2); font-size:15px }
   </div>
   <div class="boom" aria-hidden="true"></div>
 </header>
-<div class="status"><p class="status-in"><b>Firmware 2.0.1. Status on 2 November 2026:</b> one real day in a car. The presses came at the right moments, and none at ignition, but the remote's battery was low, so the gate has not yet opened from a press. On a car screen's USB port the unit often fails several times before it starts. On a good phone charger it has not failed in 4 starts, so it should run from one, and that needs more drives to confirm. The motion thresholds have their first real data, and are still not settled. <a href="#status">What is not proven yet</a></p></div>
+<div class="status"><p class="status-in"><b>Firmware 2.0.2. Status on 2 December 2026:</b> two weeks in a car. The gate opened on all 20 automatic presses, 10 leaving and 10 arriving, a median 7&nbsp;s before the car passed it. Each came after the car moved, and none at ignition, while parked or from the street. On a phone charger no start failed in 24, while a car screen's USB port often fails several times first. The motion thresholds work on real drives, and are still not settled. <a href="#status">What is not proven yet</a></p></div>
 
 <div class="frame">
 <nav class="route" aria-label="Atlas sections">
@@ -1076,7 +1076,7 @@ python tools/yg_logs.py replay logs/&lt;file&gt;.ndjson --trip 12 --set motion_a
 
 <section id="status">
   <h2>Not proven yet</h2>
-  <p>The logic has been through several rounds of review, and as of 2 November 2026 it has one real day in a car behind it. The old unit stays in the car until the new one has passed these.</p>
+  <p>The logic has been through several rounds of review, and as of 2 December 2026 it has two weeks in a car behind it. The old unit stays in the car until the new one has passed these.</p>
   <div class="proof">
     <div class="tile yes"><b>Tested</b><ul>
       <li>The logic tests on a PC</li>
@@ -1087,16 +1087,15 @@ python tools/yg_logs.py replay logs/&lt;file&gt;.ndjson --trip 12 --set motion_a
       <li>The new firmware on the real unit: live motion values, all 7 sounds heard on the buzzer, Reset to defaults, Reset logs, the hotspot staying off at a start, and a phone on the page staying connected while the unit scans</li>
       <li>The 15&nbsp;s factory reset on the real unit, with the hold faked in firmware: a 14&nbsp;s hold erases nothing, and at 15&nbsp;s it sounds, erases the beacon, settings and logs, and comes back clean</li>
       <li>One day of driving, about an hour: a press on the way out and on the way back, each after the car moved, and none at ignition or away from the beacon. Each press is counted as an opening, because the remote's battery was low</li>
+      <li>Two weeks of driving, 20 November to 2 December 2026: the gate opened on all 20 automatic presses, 10 leaving and 10 arriving, with the remote reaching it from the glove box every time. A press came a median 7&nbsp;s before the car passed the gate, after the car moved, and none at ignition, while parked or from the street</li>
+      <li>Starting on a phone charger: no start lost in 24, and one brownout reset at an engine start that cost nothing</li>
       <li>A triple-click starting the hotspot, in the car</li>
       <li>Two prints of the case: the board, remote and C6 fit inside, though the Cover still closed a little loosely with the parts in</li>
     </ul></div>
     <div class="tile"><b>Not tested</b><ul>
-      <li>A real press opening the gate, and how far the remote reaches from the glove box</li>
       <li>The board layout of 5 November 2026, for the next units: the MOSFET print up with its gate wiring changed, and the motion sensor and buzzer one column over. Nothing has been built to it yet, and the first unit keeps the earlier layout</li>
-      <li>Starting reliably on a phone charger, over many drives. On the first day, on a car screen's USB port, 4 of 6 power-ups failed 15 to 117 times first, as brownouts. In a later test the screen's ports failed up to 7 times, and a good charger none of 4 starts, only one of them with the engine. No voltage was measured</li>
       <li>Holding the real button for 15&nbsp;s, and hearing its sound on the buzzer. On the bench the hold was faked in firmware</li>
-      <li>The targets below: one day is far too few, and door slams have not been counted. On the first drives, pull-outs were detected about 4&nbsp;s after the car moved</li>
-      <li>The remote's range when it sits against the board</li>
+      <li>The targets below: two weeks is still few, and door slams have not been counted. Over two weeks, pull-outs were detected 1.4 to 3&nbsp;s after the car moved. One start that was already rolling refused its saved gyro zero, guessed a wrong one, and showed false motion for 30&nbsp;s after the car stopped</li>
       <li>This version of the case, whose stronger hooks, snugger remote clips and 0.5&nbsp;mm button gap have not been printed</li>
       <li>The case in ASA through a summer of heat, and its effect on the signal</li>
       <li>The automatic press being silent, by ear</li>

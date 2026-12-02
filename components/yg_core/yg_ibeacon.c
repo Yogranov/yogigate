@@ -6,6 +6,8 @@
 #define AD_MANUFACTURER_DATA 0xFF
 #define IBEACON_DATA_LEN     25    /* company 2 + type 2 + uuid 16 + major 2 + minor 2 + power 1 */
 
+/* The company ID is not checked: the Holy-IOT beacon on the real gate sends the iBeacon layout under
+ * 0xFFFF, not Apple's 0x004C. The 0x02 0x15 marker and the full length are what identify one. */
 bool yg_ibeacon_parse(const uint8_t *adv, size_t len, yg_ibeacon_t *out) {
     memset(out, 0, sizeof(*out));
     size_t pos = 0;
@@ -17,7 +19,7 @@ bool yg_ibeacon_parse(const uint8_t *adv, size_t len, yg_ibeacon_t *out) {
         const uint8_t *data = &adv[pos + 2];
         size_t data_len = field_len - 1;
         if (adv[pos + 1] == AD_MANUFACTURER_DATA && data_len >= IBEACON_DATA_LEN
-            && data[0] == 0x4C && data[1] == 0x00 && data[2] == 0x02 && data[3] == 0x15) {
+            && data[2] == 0x02 && data[3] == 0x15) {
             memcpy(out->uuid, &data[4], 16);
             out->major = (uint16_t)((data[20] << 8) | data[21]);
             out->minor = (uint16_t)((data[22] << 8) | data[23]);

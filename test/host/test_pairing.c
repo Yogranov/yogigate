@@ -26,15 +26,34 @@ static void parses_a_real_ibeacon_frame(void) {
     CHECK_INT(out.tx_power, -59);
 }
 
+/* The Holy-IOT beacon on the real gate sends the iBeacon layout under company ID 0xFFFF, not
+ * Apple's 0x004C, so the company ID must not decide what counts as an iBeacon. */
+static void parses_an_ibeacon_layout_under_another_company_id(void) {
+    static const uint8_t HOLY_IOT[] = {
+        0x02, 0x01, 0x06, 0x1A, 0xFF, 0xFF, 0xFF, 0x02, 0x15,
+        0xFD, 0xA5, 0x06, 0x93, 0xA4, 0xE2, 0x4F, 0xB1, 0xAF, 0xCF, 0xC6, 0xEB, 0x07, 0x64, 0x78, 0x25,
+        0x27, 0x1B, 0x4C, 0xB9, 0xC9,
+    };
+    yg_ibeacon_t out;
+    CHECK(yg_ibeacon_parse(HOLY_IOT, sizeof(HOLY_IOT), &out));
+    CHECK(out.valid);
+    char uuid[37];
+    yg_ibeacon_uuid_str(&out, uuid);
+    CHECK_STR(uuid, "fda50693-a4e2-4fb1-afcf-c6eb07647825");
+    CHECK_INT(out.major, 0x271B);
+    CHECK_INT(out.minor, 0x4CB9);
+    CHECK_INT(out.tx_power, -55);
+}
+
 static void rejects_frames_that_are_not_ibeacons(void) {
     yg_ibeacon_t out;
     uint8_t other[sizeof(FRAME)];
     memcpy(other, FRAME, sizeof(FRAME));
-    other[5] = 0x4D;
+    other[7] = 0x03;
     CHECK(!yg_ibeacon_parse(other, sizeof(other), &out));
     CHECK(!out.valid);
     memcpy(other, FRAME, sizeof(FRAME));
-    other[7] = 0x03;
+    other[8] = 0x16;
     CHECK(!yg_ibeacon_parse(other, sizeof(other), &out));
     CHECK(!yg_ibeacon_parse(FRAME, sizeof(FRAME) - 1, &out));
     CHECK(!yg_ibeacon_parse(FRAME, 3, &out));
@@ -228,6 +247,7 @@ static void only_addresses_that_stay_can_be_paired(void) {
 int main(void) {
     RUN(only_addresses_that_stay_can_be_paired);
     RUN(parses_a_real_ibeacon_frame);
+    RUN(parses_an_ibeacon_layout_under_another_company_id);
     RUN(rejects_frames_that_are_not_ibeacons);
     RUN(classifies_addresses);
     RUN(single_close_beacon_saves_after_the_hold_time);
