@@ -144,7 +144,9 @@ The set point exists to stop presses when only driving past, and to keep presses
 
 The first real drive added a third reason: pressing too early. That gate stays open for 15 s. "Any" pressed about 10 s before the car reached it on the way out and about 17 s before on the way in, by which time it would have been closing. Replaying those logs, -85 dBm presses about 4 s and 8 s before, and it also drops a press from the parking spot at -94 dBm, caused by someone handling the unit. So the first unit was set to -85.
 
-Two weeks of drives with a working remote reversed that (section 9.5). With "any", a press came a median 7 s before the car passed the gate, and the car never stopped for it, while -85 would have cut that to 4 s and once to 1 s. On the first day the gate never opened, so the car slowed or waited at it, which made "any" look early. So the first unit runs at "any", which stays the default.
+Two weeks of drives with a working remote reversed that (section 9.5). With "any", a press came a median 7 s before the car passed the gate, and the car never stopped for it, while -85 would have cut that to 4 s and once to 1 s. On the first day the gate never opened, so the car slowed or waited at it, which made "any" look early, and "any" stays the default.
+
+The first unit still moved to -90, for the remote's sake. A fresh battery reaches the gate from the first advert, but as it weakens the farthest presses will miss, and there is no second press. On the same two weeks, -90 keeps a median 5 s and at least 2 s, and its farthest press is at -90 instead of -95. A fixed 2 s delay was weighed instead and rejected. It got as close on the far presses, but it also delayed arrivals that first heard the beacon near the gate, leaving 5 of 20 presses under 3 s and one at 0.9 s.
 
 ### 5.5 Sensor failure fallback
 
@@ -494,7 +496,7 @@ Questions the first review must answer:
 **The second review, after two weeks in the car (2026-11-20 to 2026-12-02, about 6.5 hours powered):**
 
 - **Presses:** 20 automatic presses, 10 leaving and 10 arriving. Each was followed by the car passing the gate, within 10 s for all but a slow exit at 32 s, and every pass had a press before it. None came at ignition, while parked or from the street, and nobody pressed from the unit's button or page.
-- **Warning:** with "any", a median 6.9 s from press to signal peak, and 2.9 s at the least. The car never stood still near the peak for more than 3 s, so the gate was open in time. -85 would have given a median 4 s and as little as 1 s, so the unit stays at "any" (section 5.4).
+- **Warning:** with "any", a median 6.9 s from press to signal peak, and 2.9 s at the least. The car never stood still near the peak for more than 3 s, so the gate was open in time. -85 would have given a median 4 s and as little as 1 s. The unit then went to -90, to keep presses within reach of an ageing remote battery (section 5.4).
 - **Pull-outs:** motion came 1.4 to 3 s after the car started moving, apart from a 12 s creep out of the spot. Leaving presses waited for the next advert more than for motion, because the spot often goes seconds without one.
 - **Gyro zero:** 27 steady starts kept it within 0.2 °/s from 15 to 40 °C. Five starts were already rolling. Four used the saved zero, and one refused it on the level check and guessed a zero 6 °/s off. Once that car stopped, it reported motion every 10 s until the rest check corrected the zero 30 s later. No press came of it, because the arrival had already pressed. The level check turned away a good zero there, but Debug was off, so no capture shows by how much, and it stays until one does.
 - **Power:** on the phone charger, no start was lost in 24. One brownout reset and one start that lasted under 2 s, both at engine starts, cost nothing.
